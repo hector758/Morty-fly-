@@ -1,0 +1,315 @@
+local a,b,c,d=game:GetService("Players"),game:GetService("RunService"),game:GetService("UserInputService"),game:GetService("Workspace")
+local e=a.LocalPlayer
+local f=e:WaitForChild("PlayerGui")
+local g="morty123"
+local h,i,j,k={},{}
+local l,m,n=false,false,false
+local o,p,q=50,nil,nil
+local r,s,t=Color3.fromRGB(10,10,50),Color3.fromRGB(255,255,255),Color3.fromRGB(0,120,255)
+local function u(v,w)
+	local x=Instance.new("UIStroke")
+	x.Color=w or s
+	x.Thickness=2
+	x.Transparency=0.3
+	x.Parent=v
+end
+local function y()
+	for z,A in pairs(h)do
+		if A and A.Parent then
+			A:Destroy()
+		end
+	end
+	h={}
+	for z,A in pairs(j)do
+		if A and A.Parent then
+			A:Destroy()
+		end
+	end
+	j={}
+end
+local function B(C,D)
+	local E=C:FindFirstChild("HumanoidRootPart")
+	if not E then return end
+	local F=Instance.new("BillboardGui")
+	F.Adornee=E
+	F.Size=UDim2.new(0,100,0,35)
+	F.StudsOffset=Vector3.new(0,2.5,0)
+	F.AlwaysOnTop=true
+	local G=Instance.new("TextLabel")
+	G.Size=UDim2.new(1,0,1,0)
+	G.BackgroundTransparency=1
+	G.Text=D
+	G.TextColor3=Color3.fromRGB(255,255,0)
+	G.TextStrokeTransparency=0
+	G.Font=Enum.Font.GothamBlack
+	G.TextScaled=true
+	G.Parent=F
+	F.Parent=d
+	return F
+end
+local function H()
+	for I,J in pairs(h)do
+		if not I.Parent then
+			J:Destroy()
+			h[I]=nil
+		end
+	end
+	for I,J in pairs(j)do
+		if not I.Parent then
+			J:Destroy()
+			j[I]=nil
+		end
+	end
+	for _,K in pairs(a:GetPlayers())do
+		if K~=e and K.Character and K.Character:FindFirstChild("Humanoid") and K.Character.Humanoid.Health>0 then
+			local L=K.Character
+			if not h[L]then
+				local M=Instance.new("Highlight")
+				M.Adornee=L
+				M.FillColor=Color3.fromRGB(0,255,100)
+				M.OutlineColor=Color3.fromRGB(0,255,100)
+				M.FillTransparency=0.5
+				M.OutlineTransparency=0.1
+				M.Parent=d
+				h[L]=M
+			end
+			if not j[L]then
+				local N=B(L,K.Name)
+				if N then j[L]=N end
+			end
+		end
+	end
+end
+local O
+local function P(Q)
+	i=Q
+	if i then
+		H()
+		O=b.Heartbeat:Connect(H)
+	else
+		if O then O:Disconnect() O=nil end
+		y()
+	end
+end
+local function R()
+	local S,T=e.Character,e.Character and e.Character:FindFirstChild("HumanoidRootPart")
+	if not S or not T then return end
+	local U=S:FindFirstChildOfClass("Humanoid")
+	if not U then return end
+	if l then
+		local V=d.CurrentCamera.CFrame.LookVector
+		local W=Vector3.new(0,0,0)
+		if m then W=W+V*o end
+		if n then W=W-V*o end
+		T.Velocity=Vector3.new(W.X,0,W.Z)
+		U.PlatformStand=true
+	else
+		U.PlatformStand=false
+		T.Velocity=Vector3.new(0,0,0)
+	end
+end
+local keyGui=Instance.new("ScreenGui")
+keyGui.Name="KeyGui"
+keyGui.ResetOnSpawn=false
+keyGui.Parent=f
+local keyFrame=Instance.new("Frame")
+keyFrame.Size=UDim2.new(0,280,0,160)
+keyFrame.Position=UDim2.new(0.5,-140,0.5,-80)
+keyFrame.BackgroundColor3=r
+keyFrame.Active=true
+keyFrame.Draggable=true
+keyFrame.Parent=keyGui
+Instance.new("UICorner",keyFrame).CornerRadius=UDim.new(0,12)
+u(keyFrame)
+local title=Instance.new("TextLabel")
+title.Size=UDim2.new(1,0,0,40)
+title.Position=UDim2.new(0,0,0,10)
+title.BackgroundTransparency=1
+title.Text="🔑 Digita la Key:"
+title.TextColor3=s
+title.Font=Enum.Font.GothamBlack
+title.TextSize=24
+title.Parent=keyFrame
+local textBox=Instance.new("TextBox")
+textBox.Size=UDim2.new(0.8,0,0,40)
+textBox.Position=UDim2.new(0.1,0,0,60)
+textBox.PlaceholderText="Escribe aquí..."
+textBox.Text=""
+textBox.TextSize=20
+textBox.Font=Enum.Font.Gotham
+textBox.TextColor3=s
+textBox.BackgroundColor3=Color3.fromRGB(5,5,30)
+textBox.Parent=keyFrame
+Instance.new("UICorner",textBox).CornerRadius=UDim.new(0,8)
+u(textBox)
+local confirmar=Instance.new("TextButton")
+confirmar.Size=UDim2.new(0.8,0,0,45)
+confirmar.Position=UDim2.new(0.1,0,0,110)
+confirmar.Text="Confirmar"
+confirmar.Font=Enum.Font.GothamBlack
+confirmar.TextSize=22
+confirmar.TextColor3=r
+confirmar.BackgroundColor3=s
+confirmar.Parent=keyFrame
+Instance.new("UICorner",confirmar).CornerRadius=UDim.new(0,10)
+u(confirmar)
+local mainGui=Instance.new("ScreenGui")
+mainGui.Name="MortyHub"
+mainGui.ResetOnSpawn=false
+mainGui.Enabled=false
+mainGui.Parent=f
+local mainFrame=Instance.new("Frame")
+mainFrame.Size=UDim2.new(0,280,0,200)
+mainFrame.Position=UDim2.new(0.5,-140,0.5,-120)
+mainFrame.BackgroundColor3=r
+mainFrame.Active=true
+mainFrame.Draggable=true
+mainFrame.Parent=mainGui
+Instance.new("UICorner",mainFrame).CornerRadius=UDim.new(0,15)
+u(mainFrame)
+local titulo=Instance.new("TextLabel")
+titulo.Size=UDim2.new(1,0,0,45)
+titulo.BackgroundTransparency=1
+titulo.Text="Morty Hub"
+titulo.Font=Enum.Font.GothamBlack
+titulo.TextScaled=true
+titulo.TextColor3=s
+titulo.Parent=mainFrame
+local function W(X)
+	local Y=Instance.new("TextButton")
+	Y.Size=UDim2.new(0,260,0,45)
+	Y.Position=UDim2.new(0.5,-130,0,55+(X-1)*50)
+	Y.TextColor3=r
+	Y.Font=Enum.Font.GothamBlack
+	Y.TextSize=20
+	Y.AutoButtonColor=false
+	Y.BackgroundColor3=s
+	Instance.new("UICorner",Y).CornerRadius=UDim.new(0,10)
+	u(Y)
+	Y.Parent=mainFrame
+	return Y
+end
+local btnESP=W(1)
+local btnFlyMenu=W(2)
+btnESP.MouseButton1Click:Connect(function()
+	i=not i
+	P(i)
+	if i then
+		btnESP.Text="ESP Jugadores: ON"
+	else
+		btnESP.Text="ESP Jugadores: OFF"
+	end
+end)
+local flyGui=Instance.new("ScreenGui")
+flyGui.Name="FlyGui"
+flyGui.ResetOnSpawn=false
+flyGui.Enabled=false
+flyGui.Parent=f
+local flyFrame=Instance.new("Frame")
+flyFrame.Size=UDim2.new(0,280,0,170)
+flyFrame.Position=UDim2.new(0.8,0,0.3,0)
+flyFrame.BackgroundColor3=Color3.fromRGB(10,60,110)
+flyFrame.Active=true
+flyFrame.Draggable=true
+flyFrame.Parent=flyGui
+Instance.new("UICorner",flyFrame).CornerRadius=UDim.new(0,15)
+u(flyFrame,s)
+local flyTitle=Instance.new("TextLabel")
+flyTitle.Size=UDim2.new(1,0,0,45)
+flyTitle.BackgroundTransparency=1
+flyTitle.Text="Fly Menu"
+flyTitle.Font=Enum.Font.GothamBlack
+flyTitle.TextScaled=true
+flyTitle.TextColor3=s
+flyTitle.Parent=flyFrame
+local btnFlyToggle=Instance.new("TextButton")
+btnFlyToggle.Size=UDim2.new(0,260,0,45)
+btnFlyToggle.Position=UDim2.new(0.5,-130,0,55)
+btnFlyToggle.Text="Fly: OFF"
+btnFlyToggle.Font=Enum.Font.GothamBlack
+btnFlyToggle.TextSize=20
+btnFlyToggle.TextColor3=Color3.fromRGB(10,60,110)
+btnFlyToggle.BackgroundColor3=s
+btnFlyToggle.AutoButtonColor=false
+Instance.new("UICorner",btnFlyToggle).CornerRadius=UDim.new(0,10)
+u(btnFlyToggle,s)
+btnFlyToggle.Parent=flyFrame
+local btnAdelante=Instance.new("TextButton")
+btnAdelante.Size=UDim2.new(0,260,0,45)
+btnAdelante.Position=UDim2.new(0.5,-130,0,110)
+btnAdelante.Text="Mover Adelante: OFF"
+btnAdelante.Font=Enum.Font.GothamBlack
+btnAdelante.TextSize=20
+btnAdelante.TextColor3=Color3.fromRGB(10,60,110)
+btnAdelante.BackgroundColor3=s
+btnAdelante.AutoButtonColor=false
+Instance.new("UICorner",btnAdelante).CornerRadius=UDim.new(0,10)
+u(btnAdelante,s)
+btnAdelante.Parent=flyFrame
+local btnAtras=Instance.new("TextButton")
+btnAtras.Size=UDim2.new(0,260,0,45)
+btnAtras.Position=UDim2.new(0.5,-130,0,165)
+btnAtras.Text="Mover Atrás: OFF"
+btnAtras.Font=Enum.Font.GothamBlack
+btnAtras.TextSize=20
+btnAtras.TextColor3=Color3.fromRGB(10,60,110)
+btnAtras.BackgroundColor3=s
+btnAtras.AutoButtonColor=false
+Instance.new("UICorner",btnAtras).CornerRadius=UDim.new(0,10)
+u(btnAtras,s)
+btnAtras.Parent=flyFrame
+btnFlyMenu.MouseButton1Click:Connect(function()
+	flyGui.Enabled=not flyGui.Enabled
+end)
+btnFlyToggle.MouseButton1Click:Connect(function()
+	l=not l
+	if l then
+		btnFlyToggle.Text="Fly: ON"
+		btnFlyToggle.BackgroundColor3=r
+		btnFlyToggle.TextColor3=s
+		flyLoop=b.Heartbeat:Connect(R)
+	else
+		btnFlyToggle.Text="Fly: OFF"
+		btnFlyToggle.BackgroundColor3=s
+		btnFlyToggle.TextColor3=Color3.fromRGB(10,60,110)
+		if flyLoop then flyLoop:Disconnect() flyLoop=nil end
+		R()
+	end
+end)
+btnAdelante.MouseButton1Click:Connect(function()
+	if l then
+		m=not m
+		if m then
+			btnAdelante.Text="Mover Adelante: ON"
+			btnAdelante.BackgroundColor3=Color3.fromRGB(100,255,100)
+		else
+			btnAdelante.Text="Mover Adelante: OFF"
+			btnAdelante.BackgroundColor3=s
+		end
+	end
+end)
+btnAtras.MouseButton1Click:Connect(function()
+	if l then
+		n=not n
+		if n then
+			btnAtras.Text="Mover Atrás: ON"
+			btnAtras.BackgroundColor3=Color3.fromRGB(255,100,100)
+		else
+			btnAtras.Text="Mover Atrás: OFF"
+			btnAtras.BackgroundColor3=s
+		end
+	end
+end)
+confirmar.MouseButton1Click:Connect(function()
+	if textBox.Text:lower()==g then
+		keyGui:Destroy()
+		mainGui.Enabled=true
+		_G.accesoConcedido=true
+	else
+		textBox.Text="❌ Key incorrecta"
+	end
+end)
+if _G.accesoConcedido then
+	keyGui:Destroy()
+	mainGui.Enabled=true
+end
